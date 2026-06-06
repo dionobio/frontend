@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BoostXVN — Nền tảng cày thuê hàng đầu Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080c18;
+  --bg2: #0d1225;
+  --bg3: #111829;
+  --card: #131b2e;
+  --card2: #1a2440;
+  --border: rgba(100,120,200,0.15);
+  --border2: rgba(100,120,200,0.25);
+  --accent: #5b6af0;
+  --accent2: #7c3aed;
+  --accentG: linear-gradient(135deg, #5b6af0, #7c3aed);
+  --neon: #00e5ff;
+  --neonG: rgba(0,229,255,0.12);
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --text: #e8eaf6;
+  --text2: #8892b0;
+  --text3: #4a5568;
+  --ff: 'DM Sans', sans-serif;
+  --fs: 'Syne', sans-serif;
+  --r: 12px;
+  --r2: 20px;
+  --shadow: 0 4px 32px rgba(91,106,240,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* Typography */
+h1,h2,h3,h4{font-family:var(--fs);font-weight:700}
+
+/* Layout utils */
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.flex{display:flex}
+.grid{display:grid}
+.hidden{display:none!important}
+
+/* ======================== NAVBAR ======================== */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,12,24,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:64px;max-width:1280px;margin:0 auto;
+}
+.logo{font-family:var(--fs);font-size:22px;font-weight:800;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--accentG);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;font-weight:900;
+}
+.logo span{background:var(--accentG);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{
+  padding:6px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text2);
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--card2)}
+.nav-btns{display:flex;gap:8px;align-items:center}
+.btn{
+  padding:8px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;
+  border:none;transition:.2s;font-family:var(--ff);
+}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accentG);color:#fff;box-shadow:0 0 20px rgba(91,106,240,0.4)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(91,106,240,0.6)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-neon{background:transparent;border:1px solid var(--neon);color:var(--neon)}
+.btn-neon:hover{background:var(--neonG);box-shadow:0 0 20px rgba(0,229,255,0.3)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{opacity:.9}
+.btn-red{background:var(--red);color:#fff}
+
+/* ======================== PAGES ======================== */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ======================== HOME PAGE ======================== */
+.hero{
+  min-height:88vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:80px 0 60px;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(91,106,240,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 60%, rgba(124,58,237,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 80% 80%, rgba(0,229,255,0.07) 0%, transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(91,106,240,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(91,106,240,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(91,106,240,0.12);border:1px solid rgba(91,106,240,0.3);
+  padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;color:var(--accent);
+  margin-bottom:24px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin-bottom:24px;color:var(--text)}
+.hero h1 .grad{background:var(--accentG);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:18px;color:var(--text2);line-height:1.7;margin-bottom:40px;max-width:480px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap}
+.hero-stat strong{font-family:var(--fs);font-size:28px;font-weight:800;color:var(--text)}
+.hero-stat small{display:block;font-size:12px;color:var(--text2);margin-top:2px}
+.hero-visual{position:relative}
+.hero-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px;position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(91,106,240,0.06),transparent);
+}
+.hc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hc-game{display:flex;align-items:center;gap:10px}
+.game-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.gi-lol{background:linear-gradient(135deg,#C89B3C,#785a28)}
+.gi-val{background:linear-gradient(135deg,#FF4655,#1a0010)}
+.gi-pubg{background:linear-gradient(135deg,#E8A020,#5c3e05)}
+.gi-ff{background:linear-gradient(135deg,#FF6B00,#8B0000)}
+.status-badge{
+  padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.5px;
+}
+.status-open{background:rgba(16,185,129,0.15);color:var(--green)}
+.status-inprog{background:rgba(91,106,240,0.15);color:var(--accent)}
+.status-wait{background:rgba(245,158,11,0.15);color:var(--gold)}
+.status-comp{background:rgba(16,185,129,0.2);color:var(--green)}
+.status-dispute{background:rgba(239,68,68,0.15);color:var(--red)}
+.status-draft{background:rgba(100,120,200,0.1);color:var(--text2)}
+.hc-body{font-size:14px;color:var(--text2)}
+.hc-body strong{color:var(--text);font-size:16px}
+.reward{font-size:24px;font-weight:700;font-family:var(--fs);color:var(--gold);margin:8px 0}
+.hc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.mini-cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.mini-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+  transition:.2s;cursor:pointer;
+}
+.mini-card:hover{border-color:var(--accent);background:var(--card2)}
+
+/* SECTIONS */
+section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:60px}
+.section-tag{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;
+}
+.section-head h2{font-size:clamp(28px,4vw,44px);line-height:1.2}
+.section-head p{font-size:16px;color:var(--text2);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* GAMES GRID */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.game-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px 16px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden;
+}
+.game-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--accentG);transform:scaleX(0);transition:.3s;
+}
+.game-card:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--card2)}
+.game-card:hover::before{transform:scaleX(1)}
+.game-emoji{font-size:40px;margin-bottom:12px;display:block}
+.game-name{font-family:var(--fs);font-size:15px;font-weight:700;margin-bottom:4px}
+.game-count{font-size:12px;color:var(--text2)}
+
+/* PROCESS */
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.process-step{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:32px 24px;position:relative;overflow:hidden;
+}
+.step-num{
+  font-family:var(--fs);font-size:64px;font-weight:900;
+  position:absolute;top:-8px;right:16px;
+  color:rgba(91,106,240,0.08);line-height:1;
+}
+.step-icon{
+  width:48px;height:48px;border-radius:12px;background:rgba(91,106,240,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;
+}
+.process-step h3{font-size:18px;margin-bottom:8px}
+.process-step p{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:28px;transition:.2s;
+}
+.feature-card:hover{border-color:var(--border2);background:var(--card2)}
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px;
+}
+.fi-blue{background:rgba(91,106,240,0.12)}
+.fi-green{background:rgba(16,185,129,0.12)}
+.fi-gold{background:rgba(245,158,11,0.12)}
+.fi-neon{background:rgba(0,229,255,0.1)}
+.feature-card h3{font-size:18px;margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* ======================== MARKETPLACE ======================== */
+.marketplace-layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.filter-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px;position:sticky;top:80px;
+}
+.filter-panel h3{font-size:16px;font-weight:700;margin-bottom:20px}
+.filter-group{margin-bottom:24px}
+.filter-group label{font-size:12px;color:var(--text2);font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:10px}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 14px;border-radius:100px;font-size:13px;font-weight:500;
+  border:1px solid var(--border2);background:transparent;color:var(--text2);
+  cursor:pointer;transition:.2s;
+}
+.chip:hover,.chip.active{background:rgba(91,106,240,0.15);border-color:var(--accent);color:var(--accent)}
+.range-row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text2)}
+.range-input{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:8px;
+  padding:8px 12px;font-size:13px;color:var(--text);width:100%;font-family:var(--ff);
+}
+.range-input:focus{outline:none;border-color:var(--accent)}
+.orders-grid{display:flex;flex-direction:column;gap:16px}
+.order-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px;cursor:pointer;transition:.3s;display:flex;gap:20px;align-items:flex-start;
+}
+.order-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.order-game-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.order-main{flex:1}
+.order-title{font-family:var(--fs);font-size:17px;font-weight:700;margin-bottom:6px}
+.order-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text2);margin-bottom:12px}
+.order-meta span{display:flex;align-items:center;gap:4px}
+.order-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{
+  padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;
+  background:rgba(91,106,240,0.1);color:var(--accent);
+}
+.order-right{text-align:right;min-width:120px}
+.price{font-family:var(--fs);font-size:22px;font-weight:800;color:var(--gold)}
+.price-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.booster-info{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)}
+.booster-avatar{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;
+}
+
+/* ======================== ORDER DETAIL ======================== */
+.detail-layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.detail-main{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  overflow:hidden;
+}
+.detail-header{padding:32px;border-bottom:1px solid var(--border)}
+.detail-game-row{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.detail-title{font-size:24px;font-family:var(--fs);font-weight:800;margin-bottom:8px}
+.detail-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.detail-meta-item{
+  background:var(--bg2);border-radius:var(--r);padding:16px;
+}
+.detail-meta-item .dml{font-size:11px;color:var(--text2);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.detail-meta-item .dmv{font-size:16px;font-weight:700;font-family:var(--fs)}
+.detail-section{padding:24px 32px;border-bottom:1px solid var(--border)}
+.detail-section h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.req-list{display:flex;flex-direction:column;gap:10px}
+.req-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text2)}
+.req-item::before{content:'•';color:var(--accent);font-size:18px;line-height:1.2;flex-shrink:0}
+.detail-sidebar{display:flex;flex-direction:column;gap:16px}
+.sidebar-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:24px;
+}
+.price-big{font-family:var(--fs);font-size:36px;font-weight:900;color:var(--gold);margin-bottom:4px}
+.price-note{font-size:13px;color:var(--text2)}
+.escrow-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.escrow-row:last-child{border-bottom:none}
+.escrow-row .amount{font-weight:700;font-family:var(--fs)}
+.warning-box{
+  background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);
+  border-radius:var(--r);padding:12px 16px;font-size:13px;color:var(--gold);
+  display:flex;gap:8px;align-items:flex-start;line-height:1.5;margin-top:12px;
+}
+
+/* ======================== DASHBOARD ======================== */
+.dashboard-layout{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:calc(100vh - 64px)}
+.sidebar{
+  background:var(--bg2);border-right:1px solid var(--border);
+  padding:24px 16px;
+}
+.sidebar-section{margin-bottom:32px}
+.sidebar-label{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0 12px;margin-bottom:8px}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;transition:.2s;margin-bottom:2px;
+}
+.sidebar-item:hover,.sidebar-item.active{background:var(--card2);color:var(--text)}
+.sidebar-item.active{color:var(--accent)}
+.sidebar-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-badge{
+  margin-left:auto;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;
+}
+.dash-content{background:var(--bg3);padding:32px}
+.dash-header{margin-bottom:32px}
+.dash-header h1{font-size:24px;margin-bottom:4px}
+.dash-header p{font-size:14px;color:var(--text2)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:20px;
+}
+.stat-card .sc-label{font-size:12px;color:var(--text2);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.stat-card .sc-value{font-family:var(--fs);font-size:28px;font-weight:800;color:var(--text)}
+.stat-card .sc-change{font-size:12px;margin-top:4px}
+.sc-up{color:var(--green)}
+.sc-down{color:var(--red)}
+.stat-card .sc-icon{font-size:28px;float:right;margin-top:-36px}
+.dash-grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+.dash-table{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+}
+.dash-table-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;border-bottom:1px solid var(--border);
+}
+.dash-table-header h3{font-size:16px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{
+  font-size:11px;color:var(--text2);font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:12px 24px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg2);
+}
+td{padding:14px 24px;font-size:14px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--card2)}
+.mini-stat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:20px;
+}
+.mini-stat h3{font-size:14px;font-weight:700;margin-bottom:16px}
+.progress-item{margin-bottom:16px}
+.progress-item .pi-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.progress-item .pi-name{color:var(--text2)}
+.progress-item .pi-val{font-weight:700}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:var(--accentG)}
+
+/* ======================== WALLET ======================== */
+.wallet-hero{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:32px;background:linear-gradient(135deg,rgba(91,106,240,0.12),rgba(124,58,237,0.12));
+  text-align:center;margin-bottom:24px;
+}
+.wallet-balance{font-family:var(--fs);font-size:48px;font-weight:900;color:var(--text);margin:8px 0}
+.wallet-balance span{font-size:24px;color:var(--text2)}
+.wallet-actions{display:flex;gap:12px;justify-content:center;margin-top:24px}
+.tx-list{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.tx-header{padding:20px 24px;border-bottom:1px solid var(--border)}
+.tx-header h3{font-size:16px;font-weight:700}
+.tx-item{
+  display:flex;align-items:center;gap:16px;padding:16px 24px;
+  border-bottom:1px solid var(--border);transition:.2s;
+}
+.tx-item:last-child{border-bottom:none}
+.tx-item:hover{background:var(--card2)}
+.tx-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.tx-in{background:rgba(16,185,129,0.12);color:var(--green)}
+.tx-out{background:rgba(239,68,68,0.12);color:var(--red)}
+.tx-lock{background:rgba(245,158,11,0.12);color:var(--gold)}
+.tx-fee{background:rgba(100,120,200,0.12);color:var(--text2)}
+.tx-body{flex:1}
+.tx-body .tb-title{font-size:14px;font-weight:600}
+.tx-body .tb-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.tx-amount{font-family:var(--fs);font-size:16px;font-weight:800}
+.tx-amount.pos{color:var(--green)}
+.tx-amount.neg{color:var(--red)}
+.tx-amount.locked{color:var(--gold)}
+
+/* ======================== CHAT/ORDER ROOM ======================== */
+.room-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;height:calc(100vh - 130px)}
+.chat-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.chat-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:70%;display:flex;flex-direction:column;gap:4px}
+.msg-me{align-self:flex-end;align-items:flex-end}
+.msg-other{align-self:flex-start}
+.msg-bubble{
+  padding:10px 16px;border-radius:16px;font-size:14px;line-height:1.5;
+}
+.msg-me .msg-bubble{background:var(--accentG);color:#fff}
+.msg-other .msg-bubble{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.msg-time{font-size:11px;color:var(--text2);padding:0 4px}
+.msg-proof{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:12px;margin-top:4px;font-size:13px;
+}
+.msg-proof .proof-img{
+  width:100%;height:120px;border-radius:8px;background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:8px;
+}
+.chat-input-row{
+  padding:16px 20px;border-top:1px solid var(--border);
+  display:flex;gap:10px;align-items:flex-end;
+}
+.chat-input{
+  flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;
+  padding:12px 16px;font-size:14px;color:var(--text);resize:none;font-family:var(--ff);
+  max-height:100px;
+}
+.chat-input:focus{outline:none;border-color:var(--accent)}
+.icon-btn{
+  width:40px;height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;
+  color:var(--text2);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.send-btn{
+  width:40px;height:40px;border-radius:10px;background:var(--accentG);border:none;
+  display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:#fff;
+}
+.room-sidebar{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;
+}
+.room-sidebar h3{font-size:16px;font-weight:700}
+.progress-log{display:flex;flex-direction:column;gap:0}
+.log-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);position:relative}
+.log-item:last-child{border-bottom:none}
+.log-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+.log-dot.done{background:var(--green)}
+.log-body .lb-title{font-size:13px;font-weight:600}
+.log-body .lb-time{font-size:11px;color:var(--text2);margin-top:2px}
+.progress-ring{
+  text-align:center;padding:20px 0;
+}
+.progress-ring-num{font-family:var(--fs);font-size:32px;font-weight:900;color:var(--accent)}
+.ring-container{position:relative;width:100px;height:100px;margin:0 auto 8px}
+.ring-svg{transform:rotate(-90deg)}
+
+/* ======================== ADMIN ======================== */
+.admin-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:20px 16px}
+.admin-logo{font-family:var(--fs);font-size:18px;font-weight:800;padding:0 12px;margin-bottom:24px}
+.admin-logo span{color:var(--red)}
+.revenue-chart{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px;margin-bottom:20px;
+}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:16px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--accentG);transition:.3s;cursor:pointer;min-height:4px}
+.bar:hover{opacity:.8}
+.bar-label{font-size:10px;color:var(--text2)}
+.admin-top-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.admin-stat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:20px;position:relative;overflow:hidden;
+}
+.admin-stat::after{
+  content:attr(data-icon);position:absolute;right:16px;bottom:8px;
+  font-size:40px;opacity:.08;
+}
+.as-label{font-size:12px;color:var(--text2);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.as-value{font-family:var(--fs);font-size:28px;font-weight:900;margin:6px 0}
+.as-note{font-size:12px;color:var(--green)}
+.action-btn{
+  display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;
+  font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:var(--ff);
+}
+.ab-green{background:rgba(16,185,129,0.15);color:var(--green)}
+.ab-red{background:rgba(239,68,68,0.15);color:var(--red)}
+.ab-blue{background:rgba(91,106,240,0.15);color:var(--accent)}
+
+/* ======================== MODAL ======================== */
+.modal-bg{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.modal{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);
+  padding:32px;width:100%;max-width:480px;position:relative;
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h2{font-size:22px;margin-bottom:8px}
+.modal p{font-size:14px;color:var(--text2);margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;
+  padding:12px 16px;font-size:14px;color:var(--text);font-family:var(--ff);transition:.2s;
+}
+.form-textarea{resize:vertical;min-height:80px}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--accent)}
+.form-select option{background:var(--bg2);color:var(--text)}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border-radius:8px;background:var(--card2);border:none;
+  color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{background:var(--border2);color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:24px}
+.modal-actions .btn{flex:1}
+
+/* ======================== TABS ======================== */
+.tabs{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:4px;margin-bottom:24px}
+.tab{
+  padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;
+  cursor:pointer;color:var(--text2);transition:.2s;white-space:nowrap;
+}
+.tab.active{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+
+/* ======================== FOOTER ======================== */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:60px 0 32px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:14px;color:var(--text2);margin:16px 0;line-height:1.7;max-width:280px}
+.footer-col h4{font-family:var(--fs);font-size:15px;font-weight:700;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:14px;color:var(--text2);cursor:pointer;text-decoration:none;transition:.2s}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-size:13px;color:var(--text2);
+}
+.footer-badges{display:flex;gap:12px}
+.f-badge{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:6px 14px;font-size:12px;font-weight:600;
+}
+
+/* ======================== BREADCRUMB ======================== */
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-bottom:24px;flex-wrap:wrap}
+.breadcrumb span{cursor:pointer;transition:.2s}
+.breadcrumb span:hover{color:var(--accent)}
+.breadcrumb span.active{color:var(--text)}
+.bc-sep{color:var(--text3)}
+
+/* ======================== TOAST ======================== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--card);border:1px solid var(--border2);border-radius:12px;
+  padding:14px 20px;font-size:14px;font-weight:500;
+  display:flex;align-items:center;gap:10px;min-width:280px;
+  animation:toastIn .3s ease;box-shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+.toast-success{border-color:rgba(16,185,129,0.4);color:var(--green)}
+.toast-error{border-color:rgba(239,68,68,0.4);color:var(--red)}
+.toast-info{border-color:rgba(91,106,240,0.4);color:var(--accent)}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ======================== RESPONSIVE ======================== */
+@media(max-width:1024px){
+  .marketplace-layout{grid-template-columns:1fr}
+  .filter-panel{position:static}
+  .detail-layout{grid-template-columns:1fr}
+  .dashboard-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .dash-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .room-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .hero-content{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .nav-links{display:none}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .admin-top-row{grid-template-columns:1fr 1fr}
+  .detail-meta-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goPage('home')">
+      <div class="logo-icon">⚡</div>
+      <span>Boost</span>XVN
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="setNav(this);goPage('home')">Trang chủ</div>
+      <div class="nav-link" onclick="setNav(this);goPage('marketplace')">Marketplace</div>
+      <div class="nav-link" onclick="setNav(this);goPage('dashboard')">Dashboard</div>
+      <div class="nav-link" onclick="setNav(this);goPage('wallet')">Ví tiền</div>
+      <div class="nav-link" onclick="setNav(this);goPage('admin')">Admin</div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" onclick="showModal('login')">Đăng nhập</button>
+      <button class="btn btn-primary" onclick="showModal('register')">Đăng ký</button>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">🇻🇳 Nền tảng #1 Việt Nam · 24/7 An toàn</div>
+        <h1>Nền tảng<br><span class="grad">Cày Thuê Game</span><br>Uy tín nhất VN</h1>
+        <p class="hero-sub">Kết nối người chơi với booster chuyên nghiệp. Thanh toán an toàn qua ký quỹ, theo dõi tiến độ thời gian thực.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" style="font-size:16px;padding:14px 32px" onclick="goPage('marketplace')">🎮 Đăng đơn ngay</button>
+          <button class="btn btn-neon" style="font-size:16px;padding:14px 32px" onclick="showModal('register')">💰 Nhận đơn kiếm tiền</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>12.400+</strong><small>Đơn hoàn thành</small></div>
+          <div class="hero-stat"><strong>3.200+</strong><small>Booster uy tín</small></div>
+          <div class="hero-stat"><strong>98.5%</strong><small>Tỷ lệ thành công</small></div>
+          <div class="hero-stat"><strong>4.9⭐</strong><small>Đánh giá TB</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hc-head">
+            <div class="hc-game">
+              <div class="game-icon gi-lol">⚔️</div>
+              <div>
+                <div style="font-size:15px;font-weight:700;font-family:var(--fs)">Liên Minh Huyền Thoại</div>
+                <div style="font-size:12px;color:var(--text2)">Server VN · Ranked</div>
+              </div>
+            </div>
+            <div class="status-badge status-open">OPEN</div>
+          </div>
+          <div class="hc-body">
+            <strong>Cày rank từ Vàng III → Bạch Kim II</strong>
+            <div style="font-size:13px;color:var(--text2);margin-top:6px">Deadline: 5 ngày · Đường giữa/Xạ thủ</div>
+            <div class="reward">850.000 ₫</div>
+            <div style="font-size:12px;color:var(--text2)">Ký quỹ: 170.000 ₫ · Phí platform: 8%</div>
+          </div>
+          <div class="hc-footer">
+            <div class="booster-info">
+              <div class="booster-avatar" style="background:var(--accentG)">PV</div>
+              <span>PhucVN · ⭐4.9 · 234 đơn</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="goPage('order-detail')">Nhận đơn</button>
+          </div>
+        </div>
+        <div class="mini-cards">
+          <div class="mini-card" onclick="goPage('marketplace')">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="game-icon gi-val" style="width:36px;height:36px;font-size:16px">🔫</div>
+              <div>
+                <div style="font-size:14px;font-weight:600">Valorant · Rank Iron→Gold</div>
+                <div style="font-size:12px;color:var(--text2)">Còn 2 slot · 48 giờ</div>
+              </div>
+            </div>
+            <div style="font-family:var(--fs);font-weight:800;color:var(--gold)">620.000₫</div>
+          </div>
+          <div class="mini-card" onclick="goPage('marketplace')">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="game-icon gi-pubg" style="width:36px;height:36px;font-size:16px">🎯</div>
+              <div>
+                <div style="font-size:14px;font-weight:600">PUBG · Top 10 challenge</div>
+                <div style="font-size:12px;color:var(--text2)">Đang hot · 24 giờ</div>
+              </div>
+            </div>
+            <div style="font-family:var(--fs);font-weight:800;color:var(--gold)">380.000₫</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">🎮 Danh mục game</div>
+        <h2>Hỗ trợ 50+ tựa game</h2>
+        <p>Từ MOBA, FPS đến RPG — chúng tôi đều có booster chuyên nghiệp</p>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" onclick="filterGame('lol')">
+          <span class="game-emoji">⚔️</span>
+          <div class="game-name">Liên Minh Huyền Thoại</div>
+          <div class="game-count">847 đơn · Phổ biến nhất</div>
+        </div>
+        <div class="game-card" onclick="filterGame('valorant')">
+          <span class="game-emoji">🔫</span>
+          <div class="game-name">Valorant</div>
+          <div class="game-count">623 đơn · Hot</div>
+        </div>
+        <div class="game-card" onclick="filterGame('tdc')">
+          <span class="game-emoji">📱</span>
+          <div class="game-name">Tốc Chiến</div>
+          <div class="game-count">412 đơn</div>
+        </div>
+        <div class="game-card" onclick="filterGame('pubg')">
+          <span class="game-emoji">🎯</span>
+          <div class="game-name">PUBG Mobile</div>
+          <div class="game-count">318 đơn</div>
+        </div>
+        <div class="game-card" onclick="filterGame('freefire')">
+          <span class="game-emoji">🔥</span>
+          <div class="game-name">Free Fire</div>
+          <div class="game-count">524 đơn</div>
+        </div>
+        <div class="game-card" onclick="filterGame('genshin')">
+          <span class="game-emoji">🌸</span>
+          <div class="game-name">Genshin Impact</div>
+          <div class="game-count">209 đơn</div>
+        </div>
+        <div class="game-card" onclick="filterGame('honkai')">
+          <span class="game-emoji">⚡</span>
+          <div class="game-name">Honkai: Star Rail</div>
+          <div class="game-count">176 đơn</div>
+        </div>
+        <div class="game-card" onclick="filterGame('other')">
+          <span class="game-emoji">🎲</span>
+          <div class="game-name">Game khác</div>
+          <div class="game-count">200+ tựa game</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">⚡ Quy trình</div>
+        <h2>Đơn giản — Nhanh chóng — An toàn</h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📝</div>
+          <h3>Tạo đơn hàng</h3>
+          <p>Mô tả yêu cầu, chọn game, đặt deadline và ngân sách. Hệ thống tự động gợi ý mức giá phù hợp.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">🔒</div>
+          <h3>Thanh toán ký quỹ</h3>
+          <p>Nạp tiền vào ví nền tảng. Tiền được khóa an toàn cho đến khi xác nhận hoàn thành.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">🤝</div>
+          <h3>Booster nhận đơn</h3>
+          <p>Booster uy tín xem và nhận đơn. Bạn có thể xem profile, rating trước khi chấp nhận.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">📊</div>
+          <h3>Theo dõi tiến độ</h3>
+          <p>Chat trực tiếp, nhận cập nhật và ảnh chứng minh tiến độ trong suốt quá trình.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">05</div>
+          <div class="step-icon">✅</div>
+          <h3>Xác nhận & Thanh toán</h3>
+          <p>Sau khi hài lòng, xác nhận hoàn thành. Hệ thống tự động chuyển tiền cho booster.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">🛡️ Tại sao chọn chúng tôi</div>
+        <h2>An toàn. Uy tín. Chuyên nghiệp.</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon fi-blue">🔒</div>
+          <h3>Thanh toán ký quỹ</h3>
+          <p>Tiền của bạn được bảo vệ hoàn toàn. Chỉ giải phóng khi bạn xác nhận hoàn thành, không mất tiền oan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-green">⭐</div>
+          <h3>Booster được xét duyệt</h3>
+          <p>100% booster qua xét duyệt kỹ năng thực tế. Hệ thống đánh giá minh bạch từ người thuê trước.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-gold">⚡</div>
+          <h3>Theo dõi thời gian thực</h3>
+          <p>Chat trong đơn hàng, cập nhật tiến độ, ảnh/video chứng minh. Luôn biết mọi thứ đang xảy ra.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-neon">🛡️</div>
+          <h3>Bảo mật tài khoản</h3>
+          <p>Thông tin game chỉ chia sẻ sau khi ghép đôi thành công. Cảnh báo nếu giao dịch ngoài nền tảng.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-blue">⚖️</div>
+          <h3>Xử lý tranh chấp công bằng</h3>
+          <p>Đội admin 24/7 xem xét bằng chứng và xử lý khiếu nại trong vòng 24 giờ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-green">💰</div>
+          <h3>Phí thấp, thu nhập cao</h3>
+          <p>Chỉ 8% phí nền tảng. Booster giữ 92% doanh thu, rút tiền linh hoạt hằng ngày.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--bg2)">
+    <div class="container" style="text-align:center">
+      <h2 style="font-size:40px;margin-bottom:16px">Sẵn sàng bắt đầu?</h2>
+      <p style="font-size:18px;color:var(--text2);margin-bottom:40px">Tham gia cộng đồng 50.000+ người chơi và booster</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" style="font-size:16px;padding:16px 40px" onclick="showModal('create-order')">🎮 Đăng đơn ngay — Miễn phí</button>
+        <button class="btn btn-ghost" style="font-size:16px;padding:16px 40px" onclick="showModal('register')">💼 Trở thành Booster</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon">⚡</div><span>Boost</span>XVN</div>
+          <p>Nền tảng marketplace dịch vụ game boosting uy tín hàng đầu Việt Nam. Kết nối người chơi với booster chuyên nghiệp một cách an toàn và minh bạch.</p>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <div class="f-badge">🔒 SSL Secure</div>
+            <div class="f-badge">✅ Đã xác minh</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Dịch vụ</h4>
+          <div class="footer-links">
+            <a onclick="goPage('marketplace')">Marketplace đơn hàng</a>
+            <a onclick="filterGame('lol')">Liên Minh Huyền Thoại</a>
+            <a onclick="filterGame('valorant')">Valorant</a>
+            <a onclick="filterGame('freefire')">Free Fire</a>
+            <a>Tất cả game</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <div class="footer-links">
+            <a>Trung tâm trợ giúp</a>
+            <a>Hướng dẫn đăng đơn</a>
+            <a>Hướng dẫn nhận đơn</a>
+            <a>Quy định xử phạt</a>
+            <a>Liên hệ Admin</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Công ty</h4>
+          <div class="footer-links">
+            <a>Về chúng tôi</a>
+            <a>Điều khoản dịch vụ</a>
+            <a>Chính sách bảo mật</a>
+            <a>Tin tức cập nhật</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 BoostXVN. Bảo lưu mọi quyền.</div>
+        <div>Made with ❤️ in Vietnam 🇻🇳</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== MARKETPLACE PAGE ==================== -->
+<div id="page-marketplace" class="page">
+  <div class="container" style="padding-top:32px;padding-bottom:60px">
+    <div class="breadcrumb">
+      <span onclick="goPage('home')">Trang chủ</span>
+      <span class="bc-sep">›</span>
+      <span class="active">Marketplace</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-size:32px;margin-bottom:4px">Marketplace Đơn Hàng</h1>
+        <p style="color:var(--text2)">Đang có <strong style="color:var(--text)">1.247 đơn</strong> đang mở — Tìm đơn phù hợp với bạn</p>
+      </div>
+      <button class="btn btn-primary" onclick="showModal('create-order')">+ Đăng đơn mới</button>
+    </div>
+
+    <div class="marketplace-layout">
+      <!-- FILTERS -->
+      <div class="filter-panel">
+        <h3>🔍 Bộ lọc</h3>
+        
+        <div class="filter-group">
+          <label>Game</label>
+          <div class="filter-chips">
+            <div class="chip active" onclick="toggleChip(this)">Tất cả</div>
+            <div class="chip" onclick="toggleChip(this)">⚔️ LMHT</div>
+            <div class="chip" onclick="toggleChip(this)">🔫 Valorant</div>
+            <div class="chip" onclick="toggleChip(this)">📱 Tốc Chiến</div>
+            <div class="chip" onclick="toggleChip(this)">🔥 Free Fire</div>
+            <div class="chip" onclick="toggleChip(this)">🎯 PUBG</div>
+            <div class="chip" onclick="toggleChip(this)">🌸 Genshin</div>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label>Trạng thái</label>
+          <div class="filter-chips">
+            <div class="chip active" onclick="toggleChip(this)">Tất cả</div>
+            <div class="chip" onclick="toggleChip(this)">🟢 Open</div>
+            <div class="chip" onclick="toggleChip(this)">🔵 Đang làm</div>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label>Ngân sách (₫)</label>
+          <div class="range-row" style="flex-direction:column;gap:8px">
+            <input type="number" class="range-input" placeholder="Từ: 100.000" />
+            <input type="number" class="range-input" placeholder="Đến: 5.000.000" />
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label>Deadline</label>
+          <div class="filter-chips">
+            <div class="chip" onclick="toggleChip(this)">24h</div>
+            <div class="chip" onclick="toggleChip(this)">3 ngày</div>
+            <div class="chip" onclick="toggleChip(this)">7 ngày</div>
+            <div class="chip" onclick="toggleChip(this)">Linh hoạt</div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Sắp xếp</label>
+          <select class="range-input">
+            <option>Mới nhất</option>
+            <option>Giá cao nhất</option>
+            <option>Giá thấp nhất</option>
+            <option>Deadline gần nhất</option>
+          </select>
+        </div>
+        
+        <button class="btn btn-primary" style="width:100%">Áp dụng bộ lọc</button>
+      </div>
+
+      <!-- ORDERS LIST -->
+      <div>
+        <div class="orders-grid">
+          <!-- Order 1 -->
+          <div class="order-card" onclick="goPage('order-detail')">
+            <div class="order-game-icon gi-lol">⚔️</div>
+            <div class="order-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <div class="order-title">LMHT · Cày rank Vàng III → Bạch Kim II</div>
+                <div class="status-badge status-open">OPEN</div>
+              </div>
+              <div class="order-meta">
+                <span>🎮 Server VN</span>
+                <span>⏰ Deadline: 5 ngày</span>
+                <span>📅 Đăng: 2 giờ trước</span>
+                <span>👁️ 47 lượt xem</span>
+              </div>
+              <div class="order-tags">
+                <div class="tag">Ranked</div>
+                <div class="tag">Mid/ADC</div>
+                <div class="tag">Ưu tiên sáng</div>
+              </div>
+              <div class="booster-info">
+                <div class="booster-avatar" style="background:linear-gradient(135deg,#4ade80,#16a34a)">KH</div>
+                <span>Khách hàng: Minh_Pro · Lần đầu đăng</span>
+              </div>
+            </div>
+            <div class="order-right">
+              <div class="price">850.000₫</div>
+              <div class="price-sub">Ký quỹ 20%: 170.000₫</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%">Nhận đơn</button>
+            </div>
+          </div>
+
+          <!-- Order 2 -->
+          <div class="order-card" onclick="goPage('order-detail')">
+            <div class="order-game-icon gi-val">🔫</div>
+            <div class="order-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <div class="order-title">Valorant · Rank Bronze → Gold III</div>
+                <div class="status-badge status-inprog">ĐANG LÀM</div>
+              </div>
+              <div class="order-meta">
+                <span>🎮 SEA</span>
+                <span>⏰ Còn: 36 giờ</span>
+                <span>📅 Đăng: 5 giờ trước</span>
+                <span>✅ Tiến độ: 60%</span>
+              </div>
+              <div class="order-tags">
+                <div class="tag">Rank Solo</div>
+                <div class="tag">Không stream</div>
+              </div>
+              <div class="booster-info">
+                <div class="booster-avatar" style="background:var(--accentG)">PV</div>
+                <span>Booster: PhucVN · ⭐4.9 · 234 đơn</span>
+              </div>
+            </div>
+            <div class="order-right">
+              <div class="price">620.000₫</div>
+              <div class="price-sub">Đang tiến hành</div>
+            </div>
+          </div>
+
+          <!-- Order 3 -->
+          <div class="order-card" onclick="goPage('order-detail')">
+            <div class="order-game-icon gi-ff">🔥</div>
+            <div class="order-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <div class="order-title">Free Fire · Cày skin + rank Heroic</div>
+                <div class="status-badge status-open">OPEN</div>
+              </div>
+              <div class="order-meta">
+                <span>🎮 Server VN</span>
+                <span>⏰ Deadline: 3 ngày</span>
+                <span>📅 Đăng: 1 giờ trước</span>
+                <span>👁️ 23 lượt xem</span>
+              </div>
+              <div class="order-tags">
+                <div class="tag">Rank</div>
+                <div class="tag">Cày event</div>
+                <div class="tag">Có thể stream</div>
+              </div>
+              <div class="booster-info">
+                <div class="booster-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">LT</div>
+                <span>Khách hàng: LinhThu_FF · 3 đơn đã đăng</span>
+              </div>
+            </div>
+            <div class="order-right">
+              <div class="price">450.000₫</div>
+              <div class="price-sub">Ký quỹ 20%: 90.000₫</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%">Nhận đơn</button>
+            </div>
+          </div>
+
+          <!-- Order 4 -->
+          <div class="order-card" onclick="goPage('order-detail')">
+            <div class="order-game-icon gi-pubg">🎯</div>
+            <div class="order-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <div class="order-title">PUBG Mobile · Cày Conqueror + 10 wins</div>
+                <div class="status-badge status-open">OPEN</div>
+              </div>
+              <div class="order-meta">
+                <span>🎮 VN/TH</span>
+                <span>⏰ Deadline: 7 ngày</span>
+                <span>📅 Đăng: 30 phút trước</span>
+                <span>🔥 Đơn hot</span>
+              </div>
+              <div class="order-tags">
+                <div class="tag">Conqueror</div>
+                <div class="tag">Squad</div>
+                <div class="tag">Gấp</div>
+              </div>
+            </div>
+            <div class="order-right">
+              <div class="price">1.200.000₫</div>
+              <div class="price-sub">Ký quỹ 20%: 240.000₫</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%">Nhận đơn</button>
+            </div>
+          </div>
+
+          <!-- Order 5 -->
+          <div class="order-card" onclick="goPage('order-detail')">
+            <div class="order-game-icon" style="background:linear-gradient(135deg,#1de9b6,#00897b)">🌸</div>
+            <div class="order-main">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <div class="order-title">Genshin Impact · Cày Abyss Floor 12 + Weapon</div>
+                <div class="status-badge status-open">OPEN</div>
+              </div>
+              <div class="order-meta">
+                <span>🖥️ PC/Mobile</span>
+                <span>⏰ Deadline: 2 ngày</span>
+                <span>📅 Đăng: 3 giờ trước</span>
+              </div>
+              <div class="order-tags">
+                <div class="tag">Spiral Abyss</div>
+                <div class="tag">Cần AR 55+</div>
+              </div>
+            </div>
+            <div class="order-right">
+              <div class="price">320.000₫</div>
+              <div class="price-sub">Ký quỹ 20%: 64.000₫</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%">Nhận đơn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:32px;align-items:center">
+          <button class="btn btn-ghost btn-sm">‹</button>
+          <button class="btn btn-primary btn-sm">1</button>
+          <button class="btn btn-ghost btn-sm">2</button>
+          <button class="btn btn-ghost btn-sm">3</button>
+          <span style="color:var(--text2)">...</span>
+          <button class="btn btn-ghost btn-sm">24</button>
+          <button class="btn btn-ghost btn-sm">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER DETAIL PAGE ==================== -->
+<div id="page-order-detail" class="page">
+  <div class="container" style="padding-top:32px;padding-bottom:60px">
+    <div class="breadcrumb">
+      <span onclick="goPage('home')">Trang chủ</span>
+      <span class="bc-sep">›</span>
+      <span onclick="goPage('marketplace')">Marketplace</span>
+      <span class="bc-sep">›</span>
+      <span class="active">Chi tiết đơn hàng</span>
+    </div>
+
+    <div class="detail-layout">
+      <div>
+        <div class="detail-main">
+          <div class="detail-header">
+            <div class="detail-game-row">
+              <div class="game-icon gi-lol">⚔️</div>
+              <div>
+                <div style="font-size:13px;color:var(--text2);font-weight:600">Liên Minh Huyền Thoại · Server VN</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:2px">ID Đơn: #ORD-2025-08471</div>
+              </div>
+              <div class="status-badge status-open" style="margin-left:auto">OPEN</div>
+            </div>
+            <div class="detail-title">Cày rank từ Vàng III → Bạch Kim II (Solo Ranked)</div>
+            <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-top:8px">
+              Cần booster giúp cày từ Vàng III lên Bạch Kim II trên tài khoản chính. 
+              Ưu tiên chơi đường giữa hoặc xạ thủ. Có thể chơi vào buổi sáng 8h-12h và tối 20h-24h.
+              Không cần stream. Account có sẵn nhiều tướng mạnh.
+            </p>
+            <div class="detail-meta-grid">
+              <div class="detail-meta-item">
+                <div class="dml">💰 Thù lao</div>
+                <div class="dmv" style="color:var(--gold)">850.000 ₫</div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="dml">⏰ Deadline</div>
+                <div class="dmv">5 ngày còn lại</div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="dml">🎯 Mục tiêu</div>
+                <div class="dmv">Vàng III → Bạch Kim II</div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="dml">🖥️ Server</div>
+                <div class="dmv">VN (Garena)</div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="dml">👁️ Lượt xem</div>
+                <div class="dmv">47</div>
+              </div>
+              <div class="detail-meta-item">
+                <div class="dml">📅 Đăng lúc</div>
+                <div class="dmv">2 giờ trước</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>📋 Yêu cầu</h3>
+            <div class="req-list">
+              <div class="req-item">Chơi ít nhất 3-4 game mỗi ngày để hoàn thành trong deadline</div>
+              <div class="req-item">Ưu tiên chơi đường giữa (Zed, Yasuo, Fizz) hoặc xạ thủ (Caitlyn, Ezreal)</div>
+              <div class="req-item">Không thay đổi tên tài khoản trong thời gian thực hiện</div>
+              <div class="req-item">Gửi screenshot sau mỗi ngày chơi</div>
+              <div class="req-item">Tỷ lệ thắng tối thiểu cần đạt 55% trong quá trình cày</div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>⚠️ Lưu ý quan trọng</h3>
+            <div class="warning-box" style="margin-top:0">
+              ⚠️ Thông tin đăng nhập tài khoản sẽ chỉ được chia sẻ TRONG phòng chat của đơn hàng sau khi booster nhận đơn thành công. Tuyệt đối không giao dịch hoặc chia sẻ thông tin bên ngoài nền tảng.
+            </div>
+          </div>
+
+          <div class="detail-section" style="border-bottom:none">
+            <h3>🧾 Lịch sử đơn</h3>
+            <div class="progress-log">
+              <div class="log-item">
+                <div class="log-dot done"></div>
+                <div class="log-body">
+                  <div class="lb-title">Đơn được tạo và chờ thanh toán</div>
+                  <div class="lb-time">2 giờ 15 phút trước</div>
+                </div>
+              </div>
+              <div class="log-item">
+                <div class="log-dot done"></div>
+                <div class="log-body">
+                  <div class="lb-title">Khách hàng xác nhận thanh toán ký quỹ 850.000₫</div>
+                  <div class="lb-time">2 giờ trước</div>
+                </div>
+              </div>
+              <div class="log-item">
+                <div class="log-dot"></div>
+                <div class="log-body">
+                  <div class="lb-title" style="color:var(--text2)">Đang chờ booster nhận đơn...</div>
+                  <div class="lb-time">Hiện tại</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <div style="font-size:12px;color:var(--text2);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">💰 Thù lao booster</div>
+          <div class="price-big">850.000 ₫</div>
+          <div class="price-note">Sau khi trừ phí platform (8%): <strong style="color:var(--green)">782.000 ₫</strong></div>
+          
+          <div style="margin:20px 0">
+            <div class="escrow-row">
+              <span style="color:var(--text2)">Tổng giá trị đơn</span>
+              <span class="amount">850.000 ₫</span>
+            </div>
+            <div class="escrow-row">
+              <span style="color:var(--text2)">Ký quỹ (20%)</span>
+              <span class="amount" style="color:var(--gold)">170.000 ₫</span>
+            </div>
+            <div class="escrow-row">
+              <span style="color:var(--text2)">Phí platform (8%)</span>
+              <span class="amount" style="color:var(--red)">-68.000 ₫</span>
+            </div>
+            <div class="escrow-row">
+              <span style="color:var(--text2);font-weight:700">Bạn nhận được</span>
+              <span class="amount" style="color:var(--green)">782.000 ₫</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;font-size:16px;padding:14px" onclick="acceptOrder()">
+            🤝 Nhận đơn này
+          </button>
+          
+          <div class="warning-box">
+            🔒 Bằng cách nhận đơn, bạn đồng ý hoàn thành trong deadline. Ký quỹ 170.000₫ của bạn sẽ bị giữ lại nếu không hoàn thành.
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:15px;margin-bottom:16px">👤 Về khách hàng</h3>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div class="booster-avatar" style="width:44px;height:44px;font-size:16px;background:linear-gradient(135deg,#4ade80,#16a34a)">MP</div>
+            <div>
+              <div style="font-weight:700">Minh_Pro</div>
+              <div style="font-size:12px;color:var(--text2)">Thành viên từ 01/2024</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;font-size:13px;color:var(--text2)">
+            <span>📦 3 đơn đã thuê</span>
+            <span>⭐ 5.0 đánh giá</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:15px;margin-bottom:12px">🏆 Top Booster phù hợp</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="booster-avatar" style="width:36px;height:36px;background:var(--accentG)">PV</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:700">PhucVN <span style="color:var(--gold)">⭐4.9</span></div>
+                <div style="font-size:11px;color:var(--text2)">234 đơn · LMHT Master</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="font-size:11px">Mời</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="booster-avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#f43f5e,#be123c)">HK</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:700">HungKing <span style="color:var(--gold)">⭐4.8</span></div>
+                <div style="font-size:11px;color:var(--text2)">187 đơn · GM ADC</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="font-size:11px">Mời</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Khách hàng</div>
+        <div class="sidebar-item active">
+          <span class="sidebar-icon">📊</span>Tổng quan
+        </div>
+        <div class="sidebar-item" onclick="goPage('order-room')">
+          <span class="sidebar-icon">📦</span>Đơn hàng của tôi
+          <div class="sidebar-badge">3</div>
+        </div>
+        <div class="sidebar-item" onclick="goPage('wallet')">
+          <span class="sidebar-icon">💰</span>Ví tiền
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">💬</span>Tin nhắn
+          <div class="sidebar-badge">2</div>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">⭐</span>Đánh giá
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Booster</div>
+        <div class="sidebar-item" onclick="goPage('marketplace')">
+          <span class="sidebar-icon">🏪</span>Marketplace
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">⚡</span>Đơn đang làm
+          <div class="sidebar-badge">1</div>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">📈</span>Thu nhập
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">🏆</span>Xếp hạng
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tài khoản</div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">👤</span>Hồ sơ
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">⚙️</span>Cài đặt
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-icon">🚪</span>Đăng xuất
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dash-content">
+      <div class="dash-header">
+        <h1>Xin chào, Minh Pro 👋</h1>
+        <p>Thứ Ba, 03/06/2025 · Ví: <strong style="color:var(--gold)">2.340.000 ₫</strong></p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="sc-label">Đơn đang chạy</div>
+          <div class="sc-value">3</div>
+          <div class="sc-change sc-up">↑ 1 đơn mới hôm nay</div>
+          <div class="sc-icon">📦</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Đã hoàn thành</div>
+          <div class="sc-value">18</div>
+          <div class="sc-change sc-up">↑ 98.5% tỷ lệ thành công</div>
+          <div class="sc-icon">✅</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Số dư ví</div>
+          <div class="sc-value">2.340k</div>
+          <div class="sc-change" style="color:var(--text2)">≈ 234.000 đang ký quỹ</div>
+          <div class="sc-icon">💰</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Đánh giá trung bình</div>
+          <div class="sc-value">4.9 ⭐</div>
+          <div class="sc-change sc-up">Xếp top 5% người dùng</div>
+          <div class="sc-icon">🌟</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-table">
+          <div class="dash-table-header">
+            <h3>📦 Đơn hàng gần đây</h3>
+            <button class="btn btn-ghost btn-sm" onclick="goPage('marketplace')">Xem tất cả</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Đơn hàng</th>
+                <th>Game</th>
+                <th>Booster</th>
+                <th>Trạng thái</th>
+                <th>Giá</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:600">#ORD-08471</div>
+                  <div style="font-size:12px;color:var(--text2)">LMHT Rank Gold→Plat</div>
+                </td>
+                <td>⚔️ LMHT</td>
+                <td>
+                  <div class="booster-info">
+                    <div class="booster-avatar" style="background:var(--accentG)">PV</div>
+                    PhucVN
+                  </div>
+                </td>
+                <td><div class="status-badge status-inprog">ĐANG LÀM</div></td>
+                <td style="font-weight:700;font-family:var(--fs)">850k₫</td>
+                <td><button class="btn btn-ghost btn-sm" onclick="goPage('order-room')">💬 Chat</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:600">#ORD-08312</div>
+                  <div style="font-size:12px;color:var(--text2)">FF Rank Heroic</div>
+                </td>
+                <td>🔥 Free Fire</td>
+                <td>
+                  <div class="booster-info">
+                    <div class="booster-avatar" style="background:linear-gradient(135deg,#f43f5e,#be123c)">HK</div>
+                    HungKing
+                  </div>
+                </td>
+                <td><div class="status-badge status-comp">HOÀN THÀNH</div></td>
+                <td style="font-weight:700;font-family:var(--fs)">450k₫</td>
+                <td><button class="btn btn-ghost btn-sm">⭐ Đánh giá</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:600">#ORD-08098</div>
+                  <div style="font-size:12px;color:var(--text2)">Valorant Iron→Gold</div>
+                </td>
+                <td>🔫 Valorant</td>
+                <td><span style="color:var(--text3)">Chưa nhận</span></td>
+                <td><div class="status-badge status-open">OPEN</div></td>
+                <td style="font-weight:700;font-family:var(--fs)">620k₫</td>
+                <td><button class="btn btn-ghost btn-sm">👁️ Xem</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="mini-stat">
+            <h3>🎮 Phân bổ đơn theo game</h3>
+            <div class="progress-item" style="margin-top:16px">
+              <div class="pi-row"><span class="pi-name">⚔️ LMHT</span><span class="pi-val">8 đơn (44%)</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:44%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="pi-row"><span class="pi-name">🔥 Free Fire</span><span class="pi-val">5 đơn (28%)</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:28%;background:var(--gold)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="pi-row"><span class="pi-name">🔫 Valorant</span><span class="pi-val">3 đơn (17%)</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:17%;background:var(--green)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="pi-row"><span class="pi-name">Khác</span><span class="pi-val">2 đơn (11%)</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:11%;background:var(--neon)"></div></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3 style="font-size:15px;margin-bottom:16px">⚡ Hành động nhanh</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button class="btn btn-primary" style="width:100%" onclick="showModal('create-order')">+ Tạo đơn mới</button>
+              <button class="btn btn-ghost" style="width:100%" onclick="goPage('wallet')">💰 Nạp tiền</button>
+              <button class="btn btn-neon" style="width:100%" onclick="goPage('marketplace')">🏪 Xem Marketplace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER ROOM PAGE ==================== -->
+<div id="page-order-room" class="page">
+  <div class="container" style="padding-top:24px;padding-bottom:24px">
+    <div class="breadcrumb">
+      <span onclick="goPage('home')">Trang chủ</span>
+      <span class="bc-sep">›</span>
+      <span onclick="goPage('dashboard')">Dashboard</span>
+      <span class="bc-sep">›</span>
+      <span class="active">Phòng đơn #ORD-08471</span>
+    </div>
+
+    <div class="room-layout">
+      <!-- CHAT -->
+      <div class="chat-panel">
+        <div class="chat-header">
+          <div class="game-icon gi-lol" style="width:36px;height:36px;font-size:16px">⚔️</div>
+          <div>
+            <div style="font-weight:700;font-size:15px">LMHT · Vàng III → Bạch Kim II</div>
+            <div style="font-size:12px;color:var(--text2)">PhucVN đang online · Tiến độ: 65%</div>
+          </div>
+          <div class="status-badge status-inprog" style="margin-left:auto">ĐANG LÀM</div>
+        </div>
+
+        <div class="chat-messages">
+          <!-- System -->
+          <div style="text-align:center;font-size:12px;color:var(--text3);background:var(--bg2);padding:6px 16px;border-radius:100px;align-self:center">
+            📅 Đơn bắt đầu lúc 10:30 - 03/06/2025
+          </div>
+
+          <!-- Booster msg -->
+          <div class="msg msg-other">
+            <div class="msg-bubble">Chào anh/chị! Em là PhucVN, em đã nhận đơn và sẽ bắt đầu ngay. Anh/chị cung cấp thông tin đăng nhập vào đây nhé 🎮</div>
+            <div class="msg-time">PhucVN · 10:32</div>
+          </div>
+
+          <!-- Customer msg -->
+          <div class="msg msg-me">
+            <div class="msg-bubble">OK em, anh đã gửi rồi nhé. Nhớ chỉ chơi mid và ADC thôi nhé, không nên chơi những role khác</div>
+            <div class="msg-time">Bạn · 10:35</div>
+          </div>
+
+          <!-- Progress update -->
+          <div style="align-self:center;text-align:center">
+            <div class="msg-proof" style="max-width:280px;border-color:rgba(91,106,240,0.3)">
+              <div class="proof-img">📸</div>
+              <div style="font-weight:600;font-size:13px;margin-bottom:4px">📊 Cập nhật tiến độ</div>
+              <div style="font-size:12px;color:var(--text2)">Vàng III 45LP → Vàng I 12LP<br>Đã chơi 8 game, thắng 6</div>
+            </div>
+            <div class="msg-time" style="margin-top:4px">PhucVN · 14:20</div>
+          </div>
+
+          <div class="msg msg-other">
+            <div class="msg-bubble">Anh xem ảnh nhé, em vừa lên Vàng I rồi 💪 Chiều nay em sẽ tiếp tục cố gắng leo lên Bạch Kim</div>
+            <div class="msg-time">PhucVN · 14:21</div>
+          </div>
+
+          <div class="msg msg-me">
+            <div class="msg-bubble">Tốt lắm em! Cố gắng lên nhé, nếu cần thêm thời gian thì nhắn anh</div>
+            <div class="msg-time">Bạn · 14:25</div>
+          </div>
+
+          <!-- Latest update -->
+          <div style="align-self:center;text-align:center">
+            <div style="font-size:12px;color:var(--text3);background:var(--bg2);padding:4px 12px;border-radius:100px">
+              📊 Cập nhật gần nhất: 17:00 hôm nay
+            </div>
+          </div>
+
+          <div class="msg msg-other">
+            <div class="msg-bubble">Anh ơi, em đã vào Bạch Kim IV rồi! Còn khoảng 2 cấp nữa là xong ạ. Em sẽ cố hoàn thành trước deadline 🏆</div>
+            <div class="msg-time">PhucVN · 17:02</div>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <div class="icon-btn" title="Gửi ảnh bằng chứng">📷</div>
+          <div class="icon-btn" title="File">📎</div>
+          <textarea class="chat-input" placeholder="Nhập tin nhắn..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+          <button class="send-btn" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="room-sidebar">
+        <h3>📊 Tiến độ đơn hàng</h3>
+        
+        <div class="progress-ring">
+          <div class="ring-container">
+            <svg width="100" height="100" class="ring-svg">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(91,106,240,0.15)" stroke-width="8"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="8" 
+                stroke-dasharray="263.9" stroke-dashoffset="92.4" stroke-linecap="round"/>
+              <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5b6af0"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient></defs>
+            </svg>
+          </div>
+          <div class="progress-ring-num">65%</div>
+          <div style="font-size:12px;color:var(--text2)">Vàng I → Bạch Kim IV</div>
+        </div>
+
+        <div style="background:var(--bg2);border-radius:var(--r);padding:16px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px">
+            <span style="color:var(--text2)">Rank hiện tại</span>
+            <span style="font-weight:700;color:var(--gold)">Bạch Kim IV</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px">
+            <span style="color:var(--text2)">Mục tiêu</span>
+            <span style="font-weight:700">Bạch Kim II</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px">
+            <span style="color:var(--text2)">Số game đã chơi</span>
+            <span style="font-weight:700">18</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span style="color:var(--text2)">Tỷ lệ thắng</span>
+            <span style="font-weight:700;color:var(--green)">67%</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:15px;margin-bottom:12px">📝 Log tiến độ</h3>
+          <div class="progress-log">
+            <div class="log-item">
+              <div class="log-dot done"></div>
+              <div class="log-body">
+                <div class="lb-title">Vàng III → Vàng I</div>
+                <div class="lb-time">Sáng nay · 10:30 - 14:00</div>
+              </div>
+            </div>
+            <div class="log-item">
+              <div class="log-dot done"></div>
+              <div class="log-body">
+                <div class="lb-title">Vàng I → Bạch Kim IV</div>
+                <div class="lb-time">Chiều · 14:00 - 17:30</div>
+              </div>
+            </div>
+            <div class="log-item">
+              <div class="log-dot"></div>
+              <div class="log-body">
+                <div class="lb-title" style="color:var(--text2)">Bạch Kim IV → Bạch Kim II</div>
+                <div class="lb-time">Đang chờ...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-green" style="width:100%" onclick="showToast('Đã xác nhận hoàn thành! Tiền sẽ được chuyển cho booster.','success')">✅ Xác nhận hoàn thành</button>
+          <button class="btn btn-red" style="width:100%" onclick="showModal('dispute')">⚖️ Tạo tranh chấp</button>
+        </div>
+
+        <div class="warning-box">⏰ Deadline còn: <strong>3 ngày 14 giờ 22 phút</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WALLET PAGE ==================== -->
+<div id="page-wallet" class="page">
+  <div class="container" style="padding-top:32px;padding-bottom:60px">
+    <div class="breadcrumb">
+      <span onclick="goPage('home')">Trang chủ</span>
+      <span class="bc-sep">›</span>
+      <span class="active">Ví tiền</span>
+    </div>
+    
+    <div class="wallet-hero">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:4px;font-weight:600;letter-spacing:.5px">SỐ DƯ HIỆN TẠI</div>
+      <div class="wallet-balance"><span>₫</span> 2.340.000</div>
+      <div style="font-size:14px;color:var(--text2);margin-top:4px">
+        Đang ký quỹ: <strong style="color:var(--gold)">850.000 ₫</strong> · 
+        Có thể rút: <strong style="color:var(--green)">1.490.000 ₫</strong>
+      </div>
+      <div class="wallet-actions">
+        <button class="btn btn-primary" onclick="showModal('deposit')">+ Nạp tiền</button>
+        <button class="btn btn-ghost" onclick="showModal('withdraw')">↗ Rút tiền</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px">
+      <div class="stat-card">
+        <div class="sc-label">Đã nạp</div>
+        <div class="sc-value" style="font-size:22px">5.200.000₫</div>
+        <div class="sc-change" style="color:var(--text2)">Tổng cộng</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Đã chi</div>
+        <div class="sc-value" style="font-size:22px">2.860.000₫</div>
+        <div class="sc-change" style="color:var(--text2)">18 đơn hàng</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Phí platform</div>
+        <div class="sc-value" style="font-size:22px">228.800₫</div>
+        <div class="sc-change" style="color:var(--text2)">8% mỗi đơn</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Đã rút</div>
+        <div class="sc-value" style="font-size:22px">100.000₫</div>
+        <div class="sc-change sc-up">Đã xử lý</div>
+      </div>
+    </div>
+
+    <div class="tx-list">
+      <div class="tx-header" style="display:flex;justify-content:space-between;align-items:center">
+        <h3>📋 Lịch sử giao dịch</h3>
+        <div class="tabs" style="margin-bottom:0;background:var(--bg3)">
+          <div class="tab active">Tất cả</div>
+          <div class="tab">Nạp tiền</div>
+          <div class="tab">Thanh toán</div>
+          <div class="tab">Rút tiền</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-lock">🔒</div>
+        <div class="tx-body">
+          <div class="tb-title">Ký quỹ đơn #ORD-08471 · LMHT Rank</div>
+          <div class="tb-sub">03/06/2025 10:32 · Đang ký quỹ cho đơn đang chạy</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount locked">-850.000 ₫</div>
+          <div style="font-size:11px;color:var(--gold)">Đang ký quỹ</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-in">↓</div>
+        <div class="tx-body">
+          <div class="tb-title">Nạp tiền qua VNPay</div>
+          <div class="tb-sub">02/06/2025 20:15 · Mã GD: VNP20250602201534</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount pos">+2.000.000 ₫</div>
+          <div style="font-size:11px;color:var(--green)">Thành công</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-out">↑</div>
+        <div class="tx-body">
+          <div class="tb-title">Thanh toán hoàn thành đơn #ORD-08312 · Free Fire</div>
+          <div class="tb-sub">01/06/2025 18:40 · Booster: HungKing</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount neg">-450.000 ₫</div>
+          <div style="font-size:11px;color:var(--red)">Đã thanh toán</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-fee">%</div>
+        <div class="tx-body">
+          <div class="tb-title">Phí platform 8% · Đơn #ORD-08312</div>
+          <div class="tb-sub">01/06/2025 18:40 · Phí tự động trừ</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount" style="color:var(--text2)">-36.000 ₫</div>
+          <div style="font-size:11px;color:var(--text2)">Phí dịch vụ</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-in">↓</div>
+        <div class="tx-body">
+          <div class="tb-title">Hoàn tiền tranh chấp #DSP-012 · Valorant</div>
+          <div class="tb-sub">28/05/2025 14:22 · Admin xử lý: hoàn toàn bộ</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount pos">+620.000 ₫</div>
+          <div style="font-size:11px;color:var(--green)">Đã hoàn tiền</div>
+        </div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon tx-in">↓</div>
+        <div class="tx-body">
+          <div class="tb-title">Nạp tiền qua MoMo</div>
+          <div class="tb-sub">25/05/2025 09:10 · Mã GD: MM2025052509104</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tx-amount pos">+1.000.000 ₫</div>
+          <div style="font-size:11px;color:var(--green)">Thành công</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="page-admin" class="page">
+  <div class="dashboard-layout">
+    <div class="sidebar admin-sidebar">
+      <div class="admin-logo">⚡ Boost<span>X</span>VN<br><span style="font-size:11px;font-weight:400;color:var(--text2)">Admin Dashboard</span></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tổng quan</div>
+        <div class="sidebar-item active"><span class="sidebar-icon">📊</span>Dashboard</div>
+        <div class="sidebar-item"><span class="sidebar-icon">💹</span>Doanh thu</div>
+        <div class="sidebar-item"><span class="sidebar-icon">📦</span>Đơn hàng<div class="sidebar-badge">12</div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Quản lý</div>
+        <div class="sidebar-item"><span class="sidebar-icon">👥</span>Người dùng</div>
+        <div class="sidebar-item"><span class="sidebar-icon">💰</span>Ví & Giao dịch</div>
+        <div class="sidebar-item"><span class="sidebar-icon">⚖️</span>Tranh chấp<div class="sidebar-badge" style="background:var(--red)">3</div></div>
+        <div class="sidebar-item"><span class="sidebar-icon">📰</span>CMS Bài viết</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Cấu hình</div>
+        <div class="sidebar-item"><span class="sidebar-icon">⚙️</span>Cài đặt phí</div>
+        <div class="sidebar-item"><span class="sidebar-icon">🎮</span>Danh mục game</div>
+        <div class="sidebar-item"><span class="sidebar-icon">🚨</span>Nhật ký hệ thống</div>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <div class="dash-header">
+        <h1 style="display:flex;align-items:center;gap:10px">
+          📊 Admin Dashboard 
+          <span class="status-badge status-open" style="font-size:11px">LIVE</span>
+        </h1>
+        <p>Cập nhật lúc 17:30 · 03/06/2025</p>
+      </div>
+
+      <!-- REVENUE CHART -->
+      <div class="revenue-chart">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3>📈 Doanh thu 7 ngày gần đây</h3>
+          <div style="font-family:var(--fs);font-size:22px;font-weight:800;color:var(--gold)">48.200.000 ₫</div>
+        </div>
+        <div class="chart-bars">
+          <div class="bar-col"><div class="bar" style="height:60%"></div><div class="bar-label">T2</div></div>
+          <div class="bar-col"><div class="bar" style="height:80%"></div><div class="bar-label">T3</div></div>
+          <div class="bar-col"><div class="bar" style="height:45%"></div><div class="bar-label">T4</div></div>
+          <div class="bar-col"><div class="bar" style="height:90%"></div><div class="bar-label">T5</div></div>
+          <div class="bar-col"><div class="bar" style="height:100%;background:var(--neon)"></div><div class="bar-label">T6</div></div>
+          <div class="bar-col"><div class="bar" style="height:75%"></div><div class="bar-label">T7</div></div>
+          <div class="bar-col"><div class="bar" style="height:88%"></div><div class="bar-label">CN</div></div>
+        </div>
+      </div>
+
+      <!-- ADMIN STATS -->
+      <div class="admin-top-row">
+        <div class="admin-stat" data-icon="📦">
+          <div class="as-label">Tổng đơn hôm nay</div>
+          <div class="as-value">247</div>
+          <div class="as-note">↑ 23% so với hôm qua</div>
+        </div>
+        <div class="admin-stat" data-icon="💰">
+          <div class="as-label">Phí platform hôm nay</div>
+          <div class="as-value">7.8M ₫</div>
+          <div class="as-note">↑ 15% so với hôm qua</div>
+        </div>
+        <div class="admin-stat" data-icon="👥">
+          <div class="as-label">User mới hôm nay</div>
+          <div class="as-value">134</div>
+          <div class="as-note">↑ 8% so với hôm qua</div>
+        </div>
+        <div class="admin-stat" data-icon="⚖️">
+          <div class="as-label">Tranh chấp chờ xử lý</div>
+          <div class="as-value" style="color:var(--red)">3</div>
+          <div class="as-note" style="color:var(--gold)">⚠️ Cần xử lý gấp</div>
+        </div>
+      </div>
+
+      <!-- ADMIN TABLES -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="dash-table">
+          <div class="dash-table-header">
+            <h3>⚖️ Tranh chấp cần xử lý</h3>
+            <div class="status-badge status-dispute">3 Chờ xử lý</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID Tranh chấp</th>
+                <th>Đơn hàng</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:600">#DSP-021</div>
+                  <div style="font-size:11px;color:var(--red)">Gấp · 2 giờ trước</div>
+                </td>
+                <td>
+                  <div style="font-size:13px">LMHT · 850k₫</div>
+                  <div style="font-size:11px;color:var(--text2)">Khách: Minh vs Booster: TuanAnh</div>
+                </td>
+                <td>
+                  <div style="display:flex;gap:6px">
+                    <button class="action-btn ab-blue">👁️ Xem</button>
+                    <button class="action-btn ab-green">✅</button>
+                    <button class="action-btn ab-red">❌</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:600">#DSP-020</div>
+                  <div style="font-size:11px;color:var(--gold)">5 giờ trước</div>
+                </td>
+                <td>
+                  <div style="font-size:13px">Free Fire · 450k₫</div>
+                  <div style="font-size:11px;color:var(--text2)">Khách: LinhThu vs Booster: DungVN</div>
+                </td>
+                <td>
+                  <div style="display:flex;gap:6px">
+                    <button class="action-btn ab-blue">👁️ Xem</button>
+                    <button class="action-btn ab-green">✅</button>
+                    <button class="action-btn ab-red">❌</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dash-table">
+          <div class="dash-table-header">
+            <h3>📦 Đơn hàng gần đây</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Đơn hàng</th>
+                <th>Trạng thái</th>
+                <th>Phí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-size:13px;font-weight:600">#ORD-08471</div>
+                  <div style="font-size:11px;color:var(--text2)">LMHT · 850k₫</div>
+                </td>
+                <td><div class="status-badge status-inprog">ĐANG LÀM</div></td>
+                <td style="color:var(--green);font-weight:700">68.000₫</td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-size:13px;font-weight:600">#ORD-08470</div>
+                  <div style="font-size:11px;color:var(--text2)">Valorant · 620k₫</div>
+                </td>
+                <td><div class="status-badge status-comp">HOÀN THÀNH</div></td>
+                <td style="color:var(--green);font-weight:700">49.600₫</td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-size:13px;font-weight:600">#ORD-08469</div>
+                  <div style="font-size:11px;color:var(--text2)">PUBG · 380k₫</div>
+                </td>
+                <td><div class="status-badge status-wait">CHỜ TT</div></td>
+                <td style="color:var(--text2)">Chờ</td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-size:13px;font-weight:600">#ORD-08468</div>
+                  <div style="font-size:11px;color:var(--text2)">FF · 450k₫</div>
+                </td>
+                <td><div class="status-badge status-dispute">TRANH CHẤP</div></td>
+                <td style="color:var(--red)">Đang xử lý</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Login Modal -->
+<div id="modal-login" class="modal-bg hidden" onclick="closeModalBg(event,'login')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>🎮 Đăng nhập</h2>
+    <p>Chào mừng trở lại BoostXVN</p>
+    <div class="form-group">
+      <label>Email / Số điện thoại</label>
+      <input class="form-input" placeholder="example@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Mật khẩu</label>
+      <input type="password" class="form-input" placeholder="••••••••"/>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--accent);margin-top:-8px;margin-bottom:16px">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text2)">
+        <input type="checkbox"/> Ghi nhớ đăng nhập
+      </label>
+      <span style="cursor:pointer">Quên mật khẩu?</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('login');showToast('Đăng nhập thành công!','success')">Đăng nhập</button>
+    </div>
+    <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text2)">
+      Chưa có tài khoản? <span style="color:var(--accent);cursor:pointer" onclick="closeModal('login');showModal('register')">Đăng ký ngay</span>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="modal-register" class="modal-bg hidden" onclick="closeModalBg(event,'register')">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal('register')">✕</button>
+    <h2>🚀 Tạo tài khoản</h2>
+    <p>Tham gia cộng đồng 50.000+ người dùng</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group">
+        <label>Họ</label>
+        <input class="form-input" placeholder="Nguyễn"/>
+      </div>
+      <div class="form-group">
+        <label>Tên</label>
+        <input class="form-input" placeholder="Minh"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input class="form-input" placeholder="example@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Số điện thoại</label>
+      <input class="form-input" placeholder="09xxxxxxxx"/>
+    </div>
+    <div class="form-group">
+      <label>Mật khẩu</label>
+      <input type="password" class="form-input" placeholder="Tối thiểu 8 ký tự"/>
+    </div>
+    <div class="form-group">
+      <label>Bạn muốn</label>
+      <select class="form-select">
+        <option>Thuê dịch vụ (Khách hàng)</option>
+        <option>Nhận đơn kiếm tiền (Booster)</option>
+        <option>Cả hai</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('register');showToast('Đăng ký thành công! Kiểm tra email xác nhận.','success')">Đăng ký</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Order Modal -->
+<div id="modal-create-order" class="modal-bg hidden" onclick="closeModalBg(event,'create-order')">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('create-order')">✕</button>
+    <h2>📝 Tạo đơn hàng mới</h2>
+    <p>Mô tả yêu cầu của bạn càng chi tiết, booster nhận đơn càng nhanh</p>
+    <div class="form-group">
+      <label>Chọn game</label>
+      <select class="form-select">
+        <option>⚔️ Liên Minh Huyền Thoại</option>
+        <option>🔫 Valorant</option>
+        <option>📱 Tốc Chiến</option>
+        <option>🎯 PUBG Mobile</option>
+        <option>🔥 Free Fire</option>
+        <option>🌸 Genshin Impact</option>
+        <option>⚡ Honkai: Star Rail</option>
+        <option>🎲 Game khác...</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group">
+        <label>Rank hiện tại</label>
+        <input class="form-input" placeholder="Vàng III"/>
+      </div>
+      <div class="form-group">
+        <label>Mục tiêu</label>
+        <input class="form-input" placeholder="Bạch Kim II"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Ghi chú thêm</label>
+      <textarea class="form-textarea" placeholder="Ưu tiên đường nào? Khung giờ nào? Yêu cầu đặc biệt..."></textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group">
+        <label>Ngân sách (₫)</label>
+        <input class="form-input" placeholder="500.000"/>
+      </div>
+      <div class="form-group">
+        <label>Deadline</label>
+        <select class="form-select">
+          <option>24 giờ</option>
+          <option>3 ngày</option>
+          <option selected>5 ngày</option>
+          <option>7 ngày</option>
+          <option>Thỏa thuận</option>
+        </select>
+      </div>
+    </div>
+    <div class="warning-box">
+      💡 Sau khi tạo đơn, bạn cần nạp tiền vào ví để ký quỹ (tối thiểu 20% giá trị đơn). Đơn sẽ hiển thị trên marketplace khi đủ tiền.
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('create-order')">Hủy</button>
+      <button class="btn btn-primary" onclick="closeModal('create-order');goPage('marketplace');showToast('Đơn hàng đã được tạo! Hãy nạp tiền để kích hoạt.','success')">Tạo đơn</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deposit Modal -->
+<div id="modal-deposit" class="modal-bg hidden" onclick="closeModalBg(event,'deposit')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('deposit')">✕</button>
+    <h2>💰 Nạp tiền vào ví</h2>
+    <p>Chọn phương thức và số tiền muốn nạp</p>
+    <div class="form-group">
+      <label>Phương thức thanh toán</label>
+      <select class="form-select">
+        <option>💳 VNPay (QR/ATM)</option>
+        <option>🟣 MoMo</option>
+        <option>🔵 ZaloPay</option>
+        <option>🏦 Chuyển khoản ngân hàng</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Số tiền nạp (₫)</label>
+      <input class="form-input" placeholder="500.000" type="number"/>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+      <button class="btn btn-ghost btn-sm" onclick="this.nextElementSibling&&1">100k</button>
+      <button class="btn btn-ghost btn-sm">200k</button>
+      <button class="btn btn-ghost btn-sm">500k</button>
+      <button class="btn btn-ghost btn-sm">1 triệu</button>
+      <button class="btn btn-ghost btn-sm">2 triệu</button>
+      <button class="btn btn-ghost btn-sm">5 triệu</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('deposit')">Hủy</button>
+      <button class="btn btn-primary" onclick="closeModal('deposit');showToast('Đang chuyển đến cổng thanh toán...','info')">Xác nhận nạp tiền</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div id="modal-withdraw" class="modal-bg hidden" onclick="closeModalBg(event,'withdraw')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('withdraw')">✕</button>
+    <h2>↗ Rút tiền</h2>
+    <p>Số dư có thể rút: <strong style="color:var(--green)">1.490.000 ₫</strong></p>
+    <div class="form-group">
+      <label>Ngân hàng</label>
+      <select class="form-select">
+        <option>Vietcombank</option>
+        <option>Techcombank</option>
+        <option>MB Bank</option>
+        <option>Vietinbank</option>
+        <option>BIDV</option>
+        <option>TP Bank</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Số tài khoản</label>
+      <input class="form-input" placeholder="0123456789"/>
+    </div>
+    <div class="form-group">
+      <label>Tên chủ tài khoản</label>
+      <input class="form-input" placeholder="NGUYEN VAN MINH"/>
+    </div>
+    <div class="form-group">
+      <label>Số tiền rút (₫)</label>
+      <input class="form-input" placeholder="500.000" type="number"/>
+    </div>
+    <div class="warning-box">⏰ Rút tiền trong 1-24 giờ làm việc. Tối thiểu 50.000₫. Không mất phí rút.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('withdraw')">Hủy</button>
+      <button class="btn btn-primary" onclick="closeModal('withdraw');showToast('Yêu cầu rút tiền đã được gửi!','success')">Rút tiền</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dispute Modal -->
+<div id="modal-dispute" class="modal-bg hidden" onclick="closeModalBg(event,'dispute')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('dispute')">✕</button>
+    <h2>⚖️ Tạo khiếu nại</h2>
+    <p>Admin sẽ xem xét bằng chứng và xử lý trong 24 giờ</p>
+    <div class="form-group">
+      <label>Lý do khiếu nại</label>
+      <select class="form-select">
+        <option>Booster không thực hiện theo yêu cầu</option>
+        <option>Không hoàn thành trong deadline</option>
+        <option>Tài khoản bị ảnh hưởng xấu</option>
+        <option>Giao dịch ngoài nền tảng</option>
+        <option>Lý do khác</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mô tả chi tiết</label>
+      <textarea class="form-textarea" placeholder="Mô tả vấn đề bạn gặp phải..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Bằng chứng (ảnh/video)</label>
+      <div style="border:2px dashed var(--border2);border-radius:10px;padding:24px;text-align:center;cursor:pointer;color:var(--text2)">
+        📎 Kéo thả hoặc click để upload
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('dispute')">Hủy</button>
+      <button class="btn btn-red" onclick="closeModal('dispute');showToast('Khiếu nại đã được gửi! Admin sẽ xử lý trong 24h.','info')">Gửi khiếu nại</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================== NAVIGATION ========================
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+}
+
+function setNav(el){
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ======================== MODAL ========================
+function showModal(id){
+  document.getElementById('modal-'+id).classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.add('hidden');
+  document.body.style.overflow='';
+}
+function closeModalBg(e,id){
+  if(e.target===document.getElementById('modal-'+id))closeModal(id);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-bg:not(.hidden)').forEach(m=>{
+      m.classList.add('hidden');
+      document.body.style.overflow='';
+    });
+  }
+});
+
+// ======================== TOAST ========================
+function showToast(msg,type='info'){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  const icon=type==='success'?'✅':type==='error'?'❌':'ℹ️';
+  t.innerHTML=`${icon} ${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.animation='toastOut .3s ease forwards';setTimeout(()=>t.remove(),300)},3000);
+}
+
+// ======================== CHIP TOGGLE ========================
+function toggleChip(el){
+  el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ======================== MISC ========================
+function filterGame(game){goPage('marketplace')}
+function acceptOrder(){
+  showModal('register');
+  setTimeout(()=>showToast('Đăng nhập để nhận đơn!','info'),100);
+}
+function sendMsg(){
+  const inp=document.querySelector('.chat-input');
+  if(inp.value.trim()){
+    showToast('Tin nhắn đã gửi!','success');
+    inp.value='';
+  }
+}
+
+// Quick tabs interaction
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.tabs').querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Animated bars on admin page
+function animateBars(){
+  document.querySelectorAll('.bar').forEach((b,i)=>{
+    const h=b.style.height;
+    b.style.height='0';
+    setTimeout(()=>{b.style.height=h;b.style.transition='height .6s cubic-bezier(.4,0,.2,1)'},i*80+100);
+  });
+}
+document.querySelector('[onclick*="admin"]')&&document.querySelector('[onclick*="admin"]').addEventListener('click',()=>setTimeout(animateBars,300));
+</script>
+</body>
+</html>

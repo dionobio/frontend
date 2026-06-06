@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ============ XBOOST — BoostXVN Design System ============ */
+:root {
+  --bg:      #080c18;
+  --bg2:     #0d1225;
+  --bg3:     #111829;
+  --surface: #131b2e;
+  --surface-2: #1a2440;
+  --border:  rgba(100,120,200,0.15);
+  --border2: rgba(100,120,200,0.25);
+
+  --primary:    #5b6af0;
+  --primary-2:  #7c3aed;
+  --primary-fg: #ffffff;
+  --neon:       #00e5ff;
+  --neon-glow:  rgba(0,229,255,0.12);
+  --gold:       #f59e0b;
+  --success:    #10b981;
+  --danger:     #ef4444;
+
+  --foreground: #e8eaf6;
+  --muted:      #8892b0;
+  --muted-2:    #4a5568;
+
+  --ff: 'DM Sans', system-ui, sans-serif;
+  --fs: 'Syne', system-ui, sans-serif;
+  --radius: 12px;
+  --radius-2: 20px;
+  --shadow: 0 4px 32px rgba(91,106,240,0.18);
+
+  /* Tailwind compat aliases */
+  --background: var(--bg);
+  --border-color: var(--border);
+  --accent: var(--primary);
+  --warning: var(--gold);
+  --danger-color: var(--danger);
+}
+
+@theme inline {
+  --color-background:  var(--bg);
+  --color-surface:     var(--surface);
+  --color-surface-2:   var(--surface-2);
+  --color-border:      var(--border);
+  --color-foreground:  var(--foreground);
+  --color-muted:       var(--muted);
+  --color-primary:     var(--primary);
+  --color-primary-fg:  var(--primary-fg);
+  --color-accent:      var(--primary-2);
+  --color-neon:        var(--neon);
+  --color-success:     var(--success);
+  --color-warning:     var(--gold);
+  --color-danger:      var(--danger);
+  --font-sans:         'DM Sans', system-ui, sans-serif;
+  --font-display:      'Syne', system-ui, sans-serif;
+  --radius-card:       var(--radius);
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--foreground);
+  font-family: var(--ff);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 { font-family: var(--fs); font-weight: 700; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* Brand gradient */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+}
+.glow-primary {
+  box-shadow: 0 0 24px rgba(91,106,240,0.5);
+}
+.glow-neon {
+  box-shadow: 0 0 20px rgba(0,229,255,0.35);
+}
+
+/* Animations */
+@keyframes pulse-dot {
+  0%,100% { opacity:1; }
+  50%      { opacity:.35; }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0px); }
+  50%     { transform:translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(91,106,240,0.4); }
+  50%     { box-shadow: 0 0 40px rgba(91,106,240,0.8); }
+}
+
+.animate-fade-up   { animation: fadeUp .5s ease both; }
+.animate-float     { animation: float 3s ease-in-out infinite; }
+.animate-glow      { animation: glow-pulse 2s ease-in-out infinite; }
+.pulse-dot         { animation: pulse-dot 2s infinite; }
+
+/* Glassmorphism card */
+.glass {
+  background: rgba(19,27,46,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border2);
+}
+
+/* Grid lines background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(91,106,240,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,106,240,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* no-scrollbar */
+.no-scrollbar::-webkit-scrollbar { display:none; }
+.no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+/* Status badges */
+.badge-open     { background:rgba(16,185,129,0.15); color:var(--success); }
+.badge-progress { background:rgba(91,106,240,0.15); color:var(--primary); }
+.badge-pending  { background:rgba(245,158,11,0.15); color:var(--gold); }
+.badge-done     { background:rgba(16,185,129,0.2);  color:var(--success); }
+.badge-dispute  { background:rgba(239,68,68,0.15);  color:var(--danger); }
